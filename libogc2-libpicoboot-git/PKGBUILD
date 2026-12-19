@@ -1,0 +1,36 @@
+# Maintainer: Maciej Kobus <webhdx@gmail.com>
+
+_pkgname=libpicoboot
+pkgname="libogc2-${_pkgname}-git"
+pkgver=r1.0000000
+pkgrel=1
+pkgdesc='PicoBoot modchip client library for GameCube: info, flash, WiFi and lwIP network interface.'
+arch=('any')
+url='https://github.com/webhdx/PicoBoot'
+license=('Zlib')
+depends=('devkitPPC>=r49' 'libogc2')
+makedepends=('catnip' 'cmake' 'git' 'libogc2-cmake' 'ninja')
+provides=("libogc2-${_pkgname}")
+conflicts=("libogc2-${_pkgname}")
+options=(!strip libtool staticlibs !buildflags)
+# libpicoboot lives in the libpicoboot/ folder of the PicoBoot repository
+source=("PicoBoot::git+${url}.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd "${srcdir}/PicoBoot/${_pkgname}"
+	# Count only the commits that touch libpicoboot/, not the whole PicoBoot repository
+	printf "r%s.%s" "$(git rev-list --count HEAD -- .)" "$(git log -1 --format=%h --abbrev=7 -- .)"
+}
+
+build() {
+	cd "${srcdir}/PicoBoot/${_pkgname}"
+	catnip build gamecube
+}
+
+package() {
+	cd "${srcdir}/PicoBoot/${_pkgname}"
+	DESTDIR="${pkgdir}" catnip install gamecube
+	install -Dm 644 LICENSE -t "${pkgdir}${DEVKITPRO}/libogc2/gamecube/share/licenses/${_pkgname}"
+	install -Dm 644 lwip/COPYING "${pkgdir}${DEVKITPRO}/libogc2/gamecube/share/licenses/${_pkgname}/lwip-COPYING"
+}

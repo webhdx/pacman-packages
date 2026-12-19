@@ -30,6 +30,7 @@ sudo dkp-pacman -Sy libogc2-libdvm-ideexi-git
 | Package | Description |
 | --- | --- |
 | `libogc2-libdvm-ideexi-git` | IDE-EXI / M.2 Loader disc interface for libdvm |
+| `libogc2-libpicoboot-git` | PicoBoot modchip client library: info, flash, WiFi and lwIP network interface (GameCube) |
 
 ## Building packages
 
